@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aurelia | Chef Élodie Moreau</title>
+  <meta name="description" content="An immersive culinary sanctuary in Paris by Michelin-starred Chef Élodie Moreau.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:ital@0;1&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ===== BASE STYLES ===== */
+    :root {
+      --charcoal: #0A0A0A;
+      --gold: #D4AF37;
+      --ivory: #F8F5F0;
+      --burgundy: #800020;
+      --light-gray: #2a2a2a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background-color: var(--charcoal);
+      color: var(--ivory);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0.5rem auto;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover:after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      color: var(--ivory);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .home {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-video video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: -100;
+      transform: translateX(-50%) translateY(-50%);
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(10, 10, 10, 0.6);
+      padding: 1rem;
+    }
+
+    .hero-overlay h1 {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .cta-button {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 0.8rem 2.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .seasonal-spotlight {
+      text-align: center;
+      padding: 4rem 1rem;
+      background: rgba(20, 20, 20, 0.8);
+    }
+
+    .seasonal-spotlight h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .dish-preview {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .dish-preview img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .explore-button {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    /* ===== MENU ===== */
+    .menu-toggle {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      padding: 0.5rem 1.5rem;
+      margin: 0 0.5rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .toggle-btn.active, .toggle-btn:hover {
+      border-bottom: 2px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .menu-content {
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-content.hidden {
+      display: none;
+      opacity: 0;
+    }
+
+    .menu-item {
+      display: flex;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .menu-img {
+      flex: 0 0 300px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .menu-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .menu-info {
+      flex: 1;
+    }
+
+    .menu-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .pairing {
+      font-style: italic;
+      color: var(--gold);
+      margin-top: 0.5rem;
+    }
+
+    /* ===== CHEF ===== */
+    .chef-content {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .chef-image {
+      flex: 0 0 400px;
+    }
+
+    .chef-image img {
+      width: 100%;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .chef-text {
+      flex: 1;
+    }
+
+    .chef-text blockquote {
+      font-size: 1.4rem;
+      font-style: italic;
+      margin: 1.5rem 0;
+      color: var(--gold);
+    }
+
+    .awards {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .awards span {
+      background: rgba(139, 115, 85, 0.2);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== RESERVATIONS ===== */
+    .reservation-form {
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row.full {
+      flex-direction: column;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--light-gray);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--ivory);
+      font-family: 'Lora', serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .subheading {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: var(--gold);
+    }
+
+    /* ===== EVENTS ===== */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .event-card {
+      background: var(--light-gray);
+      padding: 2rem;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      text-align: center;
+    }
+
+    .event-card h3 {
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .event-cta {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .gallery-grid img:hover {
+      border-color: var(--gold);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-content {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--light-gray);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--ivory);
+      font-family: 'Lora', serif;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--light-gray);
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .social {
+      margin-top: 1rem;
+    }
+
+    .social a {
+      display: inline-block;
+      margin: 0 0.5rem;
+      color: var(--ivory);
+      font-size: 1.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .social a:hover {
+      color: var(--gold);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .menu-item,
+      .chef-content,
+      .contact-content {
+        flex-direction: column;
+      }
+      
+      .menu-img {
+        flex: 0 0 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      
+      .nav-menu {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        flex-direction: column;
+        background: var(--charcoal);
+        width: 70%;
+        height: calc(100vh - 80px);
+        padding: 2rem;
+        transition: right 0.3s ease;
+      }
+      
+      .nav-menu.active {
+        right: 0;
+      }
+      
+      .hero-overlay h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    .navbar.scrolled {
+      background: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">Aurelia</a>
+      <div class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#chef" class="nav-link">Chef</a>
+        <a href="#reservations" class="nav-link">Reservations</a>
+        <a href="#events" class="nav-link">Events</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="section home">
+    <div class="hero-video">
+      <!-- Replace with real video or use a placeholder image if video not available -->
+      <video autoplay muted loop playsinline>
+        <!-- For demo, fallback to a poster image if video fails -->
+        <source src="https://assets.codepen.io/1468070/cooking-loop.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <div class="hero-overlay">
+      <h1>Where Seasonal Ingredients<br> Become Art</h1>
+      <a href="#reservations" class="cta-button">Reserve Your Table</a>
+    </div>
+    
+    <div class="seasonal-spotlight">
+      <h2>Winter Truffle Tasting Menu</h2>
+      <div class="dish-preview">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300" alt="Black Truffle Risotto">
+        <img src="https://www.deliciousmagazine.co.uk/wp-content/uploads/2018/07/299790-1-eng-GB_204.jpg" alt="Venison with Chestnut">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300" alt="Pine-Infused Chocolate Tart">
+      </div>
+      <a href="#menu" class="explore-button">Explore Menu</a>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="section menu">
+    <div class="container">
+      <h2 class="section-title">The Menu</h2>
+      <div class="menu-toggle">
+        <button class="toggle-btn active" data-menu="seasonal">Seasonal Menu</button>
+        <button class="toggle-btn" data-menu="a-la-carte">À La Carte</button>
+      </div>
+
+      <div class="menu-content" id="seasonal-menu">
+        <div class="menu-item">
+          <div class="menu-img">
+            <img src="https://c8.alamy.com/comp/R4NH4E/fairy-tale-forest-in-the-gourmet-restaurant-kastell-cep-dish-by-michelin-star-chef-thomas-kellermann-R4NH4E.jpg" alt="Forest Floor">
+          </div>
+          <div class="menu-info">
+            <h3>Forest Floor</h3>
+            <p>Wild mushrooms, black garlic, hazelnut emulsion, foraged herbs</p>
+            <div class="pairing">*Pairing: Burgundy Pinot Noir</div>
+          </div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600" alt="Winter Venison">
+          </div>
+          <div class="menu-info">
+            <h3>Winter Venison</h3>
+            <p>Juniper-cured loin, chestnut purée, salsify, red wine jus</p>
+            <div class="pairing">*Pairing: Northern Rhône Syrah</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-content hidden" id="a-la-carte-menu">
+        <p>À la carte menu coming soon. Our focus remains on curated seasonal experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chef -->
+  <section id="chef" class="section chef">
+    <div class="container">
+      <h2 class="section-title">Chef’s Story</h2>
+      <div class="chef-content">
+        <div class="chef-image">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.TNROavtfeqGPRePIo3381AAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Chef Élodie Moreau">
+        </div>
+        <div class="chef-text">
+          <p>From the bustling kitchens of Lyon to earning Michelin stars in Tokyo, Chef Élodie Moreau’s journey has been one of relentless pursuit of flavor and harmony.</p>
+          <p>At Aurelia, she channels the soul of each season—transforming humble, local ingredients into unforgettable narratives on the plate.</p>
+          <blockquote>“I cook with the soul of the season.”</blockquote>
+          <div class="awards">
+            <span>⭐ 3 Michelin Stars</span>
+            <span>🏆 World’s 50 Best Restaurants</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservations -->
+  <section id="reservations" class="section reservations">
+    <div class="container">
+      <h2 class="section-title">Reservations</h2>
+      <p class="subheading">Secure your seat for an intimate culinary journey.</p>
+      
+      <form id="reservation-form" class="reservation-form">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Full Name" required>
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" id="phone" placeholder="Phone">
+          <select id="guests">
+            <option value="2">2 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="6">6 Guests</option>
+            <option value="8+">8+ Guests (Private Dining)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="date" id="date" min="" required>
+          <select id="time">
+            <option value="18:00">6:00 PM</option>
+            <option value="20:30">8:30 PM</option>
+          </select>
+        </div>
+        <div class="form-row full">
+          <select id="experience">
+            <option value="standard">Standard Dining</option>
+            <option value="counter">Chef’s Counter Experience</option>
+            <option value="private">Private Dining Room</option>
+          </select>
+        </div>
+        <div class="form-row full">
+          <textarea id="special" placeholder="Special occasion or dietary requests?"></textarea>
+        </div>
+        <button type="submit" class="cta-button">Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="section events">
+    <div class="container">
+      <h2 class="section-title">Culinary Events</h2>
+      <div class="events-grid">
+        <div class="event-card">
+          <h3>December Truffle Dinner</h3>
+          <p>Dec 15, 2025 · 7 PM</p>
+          <p>A five-course journey celebrating Périgord black truffle.</p>
+          <a href="#reservations" class="event-cta">Reserve</a>
+        </div>
+        <div class="event-card">
+          <h3>Masterclass: Winter Foraging</h3>
+          <p>Jan 10, 2026 · 3 PM</p>
+          <p>Learn to identify and cook with seasonal forest treasures.</p>
+          <a href="#reservations" class="event-cta">Join</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section gallery">
+    <div class="container">	
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400" alt="Truffle Risotto">
+        <img src="https://th.bing.com/th/id/OIP.rMTrU-z55dbYP4hQyF5s1QHaFW?w=280&h=202&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Venison Plate">
+        <img src="https://th.bing.com/th/id/OIP.XNrC9OGAS5ILu1RNrPVT6gHaF7?w=224&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Chef Plating">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400" alt="Dessert">
+        <img src="https://th.bing.com/th/id/OIP.R1E6ZTD66z0NOmIp39CyKgHaE6?w=263&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Dining Room">
+        <img src="https://elitetraveler.com/wp-content/uploads/sites/8/2019/06/ophelia-bar-nyc-021118-0001.jpg" alt="Bar">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> 123 Gourmet Lane, Paris, France</p>
+          <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+          <p><i class="fas fa-clock"></i> Tue–Sat, 6 PM–11 PM</p>
+          <p>Closed Sun & Mon</p>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="Email" required>
+          <select>
+            <option>Reservation Inquiry</option>
+            <option>Event Booking</option>
+            <option>Private Dining</option>
+            <option>Other</option>
+          </select>
+          <textarea placeholder="Message"></textarea>
+          <button type="submit" class="cta-button">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Aurelia. Crafted with intention in Paris.</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Menu Toggle
+    const toggleButtons = document.querySelectorAll('.toggle-btn');
+    toggleButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        toggleButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        
+        document.querySelectorAll('.menu-content').forEach(content => {
+          content.classList.add('hidden');
+        });
+        document.getElementById(`${button.dataset.menu}-menu`).classList.remove('hidden');
+      });
+    });
+
+    // Set min date for reservation
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').min = today;
+
+    // Form submission (mock)
+    document.getElementById('reservation-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! Your reservation request has been received. We will confirm shortly.');
+      document.getElementById('reservation-form').reset();
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
